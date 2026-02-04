@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Love Quest 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  h1 {
+    font-size: 2.8em;
+    color: #ff1493;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1.4em;
+    max-width: 600px;
+    color: #b03060;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 25px;
+    background: #ff69b4;
+    color: white;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* GAME ITEMS */
+  .item {
+    position: absolute;
+    font-size: 2.5em;
+    cursor: pointer;
+    z-index: 10;           /* VERY IMPORTANT */
+    user-select: none;
+    animation: floatUp 7s linear forwards;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-150px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h1>Hey you 💖</h1>
+  <p>I made a little game for you.</p>
+  <button onclick="startGame()">Start 🎮</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h1>Collect the love 😻</h1>
+  <p>Click 5 hearts or cats 💕🐱</p>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <h1>You did it 🥹❤️</h1>
+  <p>
+    I love you so much.  
+    You’re always in my heart, soul, and mind.  
+    You’re my person 🤍🫶🏽
+  </p>
+</div>
+
+<script>
+  let score = 0;
+  let gameInterval;
+
+  function startGame() {
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+
+    gameInterval = setInterval(spawnItem, 900);
+  }
+
+  function spawnItem() {
+    const item = document.createElement("div");
+    item.classList.add("item");
+
+    const isHeart = Math.random() > 0.5;
+    item.textContent = isHeart ? "💖" : "🐱";
+
+    item.style.left = Math.random() * (window.innerWidth - 50) + "px";
+
+    item.onclick = () => {
+      score++;
+      item.remove();
+
+      if (score >= 5) {
+        endGame();
+      }
+    };
+
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+      if (item.parentNode) item.remove();
+    }, 7000);
+  }
+
+  function endGame() {
+    clearInterval(gameInterval);
+    document.getElementById("screen2").classList.remove("active");
+    document.getElementById("screen3").classList.add("active");
+    startHeartRain();
+  }
+
+  function startHeartRain() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.textContent = "💖";
+      heart.classList.add("item");
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
